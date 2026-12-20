@@ -2,24 +2,25 @@
 @import "tw-animate-css";
 
 @font-face {
-  font-family: "Zodiak";
-  src: url("./assets/fonts/Zodiak-Bold.woff2") format("woff2");
+  font-family: "General Sans";
+  src: url("./assets/fonts/GeneralSans-Medium.woff2") format("woff2");
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("./assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-family: "Switzer";
+  src: url("./assets/fonts/Switzer-Regular.woff2") format("woff2");
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
 }
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Zodiak", Georgia, "Times New Roman", serif;
+  --font-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "General Sans", "Helvetica Neue", Arial, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,6 +42,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* Acre palette: berry #A13D63, yellow #F1D302, teal #62BBC1, black, white. */
+  --color-ink: #000000;
+  --color-ink-soft: #1c1c1c;
+  --color-fog: #ffffff;
+  --color-mist: #f4f4f4;
+  --color-line: #e4e4e4;
+  --color-smoke: #666666;
+  --color-berry: #a13d63;
+  --color-berry-soft: #f6e7ec;
+  --color-berry-ink: #7a2746;
+  --color-sun: #f1d302;
+  --color-sun-soft: #fbf5cc;
+  --color-sun-ink: #5c5000;
+  --color-sea: #62bbc1;
+  --color-sea-soft: #e4f4f5;
+  --color-sea-ink: #1f5f64;
+
   --color-spruce: var(--spruce);
   --color-persimmon: var(--persimmon);
   --color-done: var(--done);
@@ -50,12 +68,15 @@
   --color-cheat: var(--cheat);
   --color-cheat-foreground: var(--cheat-foreground);
 
-  /* Kept deliberately small: pills and bubbles are not part of this UI. */
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 14px 34px -18px rgb(0 0 0 / 0.3);
 
   --animate-tile-pop: tile-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -73,7 +94,8 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  color-scheme: light;
+  --radius: 0.375rem;
 
   --background: #ffffff;
   --foreground: #000000;
@@ -82,29 +104,29 @@
   --popover: #ffffff;
   --popover-foreground: #000000;
 
-  --primary: #173a32;
+  --primary: #000000;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f4;
   --secondary-foreground: #000000;
-  --muted: #f5f5f5;
-  --muted-foreground: #5c5c5c;
+  --muted: #f4f4f4;
+  --muted-foreground: #666666;
   --accent: #f4f4f4;
   --accent-foreground: #000000;
-  --destructive: #d94a40;
+  --destructive: #a13d63;
   --destructive-foreground: #ffffff;
-  --border: #dedede;
-  --input: #cfcfcf;
-  --ring: #2c6e5e;
+  --border: #e4e4e4;
+  --input: #d4d4d4;
+  --ring: #a13d63;
 
-  --spruce: #132e29;
-  --persimmon: #ff7a45;
+  --spruce: #000000;
+  --persimmon: #f1d302;
 
-  --done: #2f9c67;
-  --done-foreground: #ffffff;
-  --missed: #e45b50;
+  --done: #62bbc1;
+  --done-foreground: #000000;
+  --missed: #a13d63;
   --missed-foreground: #ffffff;
-  --cheat: #f3c13e;
-  --cheat-foreground: #433000;
+  --cheat: #f1d302;
+  --cheat-foreground: #000000;
 }
 
 @layer base {
@@ -114,14 +136,19 @@
 
   html {
     color-scheme: light;
-    background: var(--spruce);
+    background: #ffffff;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     min-width: 320px;
     font-weight: 400;
+    letter-spacing: 0;
     text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
   }
 
   button,
@@ -135,17 +162,46 @@
   }
 
   ::selection {
-    background: var(--cheat);
-    color: var(--spruce);
+    background: #f1d302;
+    color: #000000;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 2px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
+    border: 3px solid transparent;
+    background-clip: content-box;
   }
 }
 
 /* ——— Typography ————————————————————————————————————————————————————————— */
 
-/* Zodiak only ships one weight here: Zodiak Bold. Keep every display heading on it. */
+/* Headings use General Sans Medium; body copy and numbers use Switzer / General Sans. */
 .font-display {
-  font-family: "Zodiak", Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
 }
 
 /* ——— Surfaces ——————————————————————————————————————————————————————————— */
@@ -185,7 +241,7 @@
 }
 
 .tile-done:hover:not(:disabled) {
-  background-color: #2a9160;
+  background-color: #4faab0;
 }
 
 .tile-missed {
@@ -194,7 +250,7 @@
 }
 
 .tile-missed:hover:not(:disabled) {
-  background-color: #d95349;
+  background-color: #8c3456;
 }
 
 .tile-cheat {
@@ -203,18 +259,18 @@
 }
 
 .tile-cheat:hover:not(:disabled) {
-  background-color: #efb72d;
+  background-color: #d9be02;
 }
 
 .tile-empty {
   background-color: #ffffff;
-  color: #4f4f4f;
-  box-shadow: inset 0 0 0 1px #e7e7e7;
+  color: #555555;
+  box-shadow: inset 0 0 0 1px #e4e4e4;
 }
 
 .tile-empty:hover:not(:disabled) {
   background-color: #ffffff;
-  box-shadow: inset 0 0 0 1px #bdbdbd;
+  box-shadow: inset 0 0 0 1px #b3b3b3;
 }
 
 .tile-future {

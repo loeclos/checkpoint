@@ -21,32 +21,32 @@ export function EmptyState({ onCreate, onSeedDemo, busy = false }: EmptyStatePro
           <Check className="size-7 sm:size-8" strokeWidth={3} />
         </MosaicTile>
         <MosaicTile className="tile tile-empty">
-          <span className="size-1.5 rounded-full bg-[#d4d4d4]" />
+          <span className="size-1.5 rounded-md bg-[#d4d4d4]" />
         </MosaicTile>
         <MosaicTile className="tile tile-cheat">
           <Cookie className="size-7 sm:size-8" strokeWidth={2.4} />
         </MosaicTile>
 
         <MosaicTile className="tile tile-empty">
-          <span className="size-1.5 rounded-full bg-[#d4d4d4]" />
+          <span className="size-1.5 rounded-md bg-[#d4d4d4]" />
         </MosaicTile>
         <button
           type="button"
           onClick={onCreate}
           aria-label="Create your first habit"
-          className="tile grid size-[68px] place-items-center rounded-md bg-persimmon text-black transition-[transform,background-color] hover:scale-[1.03] hover:bg-[#ff8a5a] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.97] sm:size-[84px]"
+          className="tile grid size-[68px] place-items-center rounded-md bg-persimmon text-black transition-[transform,background-color] hover:scale-[1.03] hover:bg-[#d9be02] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.97] sm:size-[84px]"
         >
           <Plus className="size-8 sm:size-9" strokeWidth={2.8} />
         </button>
         <MosaicTile className="tile tile-empty">
-          <span className="size-1.5 rounded-full bg-[#d4d4d4]" />
+          <span className="size-1.5 rounded-md bg-[#d4d4d4]" />
         </MosaicTile>
 
         <MosaicTile className="tile tile-missed">
           <X className="size-7 sm:size-8" strokeWidth={3} />
         </MosaicTile>
         <MosaicTile className="tile tile-empty">
-          <span className="size-1.5 rounded-full bg-[#d4d4d4]" />
+          <span className="size-1.5 rounded-md bg-[#d4d4d4]" />
         </MosaicTile>
         <MosaicTile className="tile tile-done">
           <Check className="size-7 sm:size-8" strokeWidth={3} />
@@ -106,7 +106,7 @@ export function ErrorScreen({ message, onRetry }: { message: string; onRetry: ()
         <p className="mt-2 text-sm leading-relaxed break-words text-muted-foreground">
           {message}
         </p>
-        <Button type="button" className="mt-5" onClick={onRetry}>
+        <Button type="button" className="mt-4" onClick={onRetry}>
           <RefreshCw />
           Try again
         </Button>
