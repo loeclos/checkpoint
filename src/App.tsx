@@ -123,6 +123,34 @@ export default function App() {
     setHabitDialogOpen(true);
   }
 
+  // Press N anywhere outside a form to create a new habit.
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key.toLowerCase() !== "n") return;
+      if (event.target instanceof HTMLElement) {
+        const target = event.target;
+        if (
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable
+        ) {
+          return;
+        }
+      }
+      const openDialog = document.querySelector(
+        '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
+      );
+      if (openDialog) return;
+      event.preventDefault();
+      requestHabitDialog(null);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileNavOpen]);
+
   function requestDeleteDialog(habit: Habit) {
     if (mobileNavOpen) {
       setMobileNavOpen(false);
@@ -368,27 +396,30 @@ export default function App() {
   return (
     <TooltipProvider>
       <div className="flex h-dvh overflow-hidden bg-white text-foreground">
-        <aside className="hidden w-[292px] shrink-0 lg:block" aria-label="Sidebar">
+        <aside className="hidden w-[264px] shrink-0 lg:block" aria-label="Sidebar">
           {sidebar}
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sidebar-surface flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-white lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              aria-label="Open navigation"
-              className="grid size-10 place-items-center rounded-md bg-white/10 text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
-            >
-              <Menu className="size-5" />
-            </button>
+          <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-white px-4 text-ink lg:hidden">
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open navigation"
+                className="grid size-9 shrink-0 place-items-center rounded-md border border-line bg-white text-ink transition-colors hover:bg-mist focus-visible:ring-[3px] focus-visible:ring-ring/30 focus-visible:outline-none"
+              >
+                <Menu className="size-[18px]" />
+              </button>
+              <span className="font-display truncate text-[18px] tracking-[-0.02em]">Checkpoint</span>
+            </div>
             <button
               type="button"
               onClick={() => requestHabitDialog(null)}
               aria-label="New habit"
-              className="grid size-10 place-items-center rounded-md bg-persimmon text-black transition-[background-color,transform] hover:bg-[#ff8a5a] active:scale-95 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
+              className="grid size-9 shrink-0 place-items-center rounded-md bg-sun text-ink transition-[background-color,transform] hover:bg-[#d9be02] active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring/30 focus-visible:outline-none"
             >
-              <Plus className="size-5" strokeWidth={2.8} />
+              <Plus className="size-5" strokeWidth={2.4} />
             </button>
           </header>
 
@@ -488,8 +519,8 @@ export default function App() {
         toastOptions={{
           style: {
             fontFamily: "inherit",
-            borderRadius: "10px",
-            border: "1px solid #dedede",
+            borderRadius: "8px",
+            border: "1px solid #e4e4e4",
           },
         }}
       />

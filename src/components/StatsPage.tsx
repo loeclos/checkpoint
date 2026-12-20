@@ -56,9 +56,9 @@ export function StatsPage({
   const rateLabel = stats.rate === null ? "—" : `${Math.round(stats.rate * 100)}%`;
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-12 sm:px-8 sm:pt-8">
+    <div className="mx-auto w-full max-w-[1200px] px-4 pt-4 pb-10 sm:px-5 lg:px-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="min-w-0 font-display text-[38px] leading-[1.02] tracking-[-0.02em] text-foreground sm:text-[46px]">
+        <h1 className="min-w-0 font-display text-[24px] leading-tight tracking-[-0.02em] text-foreground sm:text-[27px]">
           The bigger picture
         </h1>
 
@@ -90,7 +90,7 @@ export function StatsPage({
       </header>
 
       <section
-        className="ledger-strip mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border xl:grid-cols-4"
+        className="ledger-strip mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border xl:grid-cols-4"
         aria-label="Summary for the selected range"
       >
         <MetricCell
@@ -98,14 +98,14 @@ export function StatsPage({
           value={rateLabel}
           note={`${stats.counts.done} done · ${stats.counts.missed} not done`}
           icon={<Target className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#236e49]"
+          iconClass="text-[#1f5f64]"
         />
         <MetricCell
           label="Perfect days"
           value={stats.perfectDays}
           unit={stats.perfectDays === 1 ? "day" : "days"}
           icon={<Sparkles className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#8a6300]"
+          iconClass="text-[#5c5000]"
         />
         <MetricCell
           label="Best current run"
@@ -113,23 +113,23 @@ export function StatsPage({
           unit={stats.currentBestRun === 1 ? "day" : "days"}
           note={stats.currentBestHabit?.name}
           icon={<Flame className="size-4" fill="currentColor" strokeWidth={0} />}
-          iconClass="text-[#d35a28]"
+          iconClass="text-[#a13d63]"
         />
         <MetricCell
           label="Cheat days"
           value={stats.counts.cheat}
           unit={stats.counts.cheat === 1 ? "day" : "days"}
           icon={<Cookie className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#8a6300]"
+          iconClass="text-[#5c5000]"
         />
       </section>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
         <RhythmCard stats={stats} />
         <StatusMixCard counts={stats.counts} />
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
         <HabitBreakdownCard summaries={stats.summaries} onOpenHabit={onOpenHabit} />
         <WeekdayCard weekdays={stats.weekdays} />
       </div>
@@ -173,9 +173,9 @@ function RhythmCard({ stats }: { stats: GlobalStats }) {
   }
 
   return (
-    <section className="card-surface flex h-full flex-col rounded-lg p-5 sm:p-6">
+    <section className="card-surface flex h-full flex-col rounded-lg p-4">
       <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3">
-        <h2 className="font-display text-[23px] leading-none tracking-[-0.02em] text-foreground sm:text-[25px]">
+        <h2 className="font-display text-[18px] leading-tight tracking-[-0.01em] text-foreground">
           {isWeekly ? "Weekly rhythm" : "Daily rhythm"}
         </h2>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11.5px] font-medium text-muted-foreground">
@@ -208,7 +208,7 @@ function RhythmCard({ stats }: { stats: GlobalStats }) {
         )}
       </div>
 
-      <div className="mt-5 flex flex-1 gap-2.5 sm:gap-3">
+      <div className="mt-4 flex flex-1 gap-2.5 sm:gap-3">
         <div
           className="flex h-48 w-6 shrink-0 flex-col justify-between text-right text-[10.5px] leading-none text-muted-foreground/70 tabular-nums"
           aria-hidden="true"
@@ -324,12 +324,12 @@ function StatusMixCard({ counts }: { counts: Counts }) {
   };
 
   return (
-    <section className="card-surface flex h-full flex-col rounded-lg p-5 sm:p-6">
-      <h2 className="font-display text-[23px] leading-none tracking-[-0.02em] text-foreground sm:text-[25px]">
+    <section className="card-surface flex h-full flex-col rounded-lg p-4">
+      <h2 className="font-display text-[18px] leading-tight tracking-[-0.01em] text-foreground">
         How tiles landed
       </h2>
 
-      <div className="mt-5 flex flex-1 flex-col items-center gap-5 sm:flex-row sm:gap-5">
+      <div className="mt-4 flex flex-1 flex-col items-center gap-4 sm:flex-row sm:gap-4">
         <div
           className="relative size-[160px] shrink-0"
           role="img"
@@ -420,8 +420,8 @@ function HabitBreakdownCard({
   );
 
   return (
-    <section className="card-surface flex h-full flex-col rounded-lg p-5 sm:p-6">
-      <h2 className="font-display text-[23px] leading-none tracking-[-0.02em] text-foreground sm:text-[25px]">
+    <section className="card-surface flex h-full flex-col rounded-lg p-4">
+      <h2 className="font-display text-[18px] leading-tight tracking-[-0.01em] text-foreground">
         Habit by habit
       </h2>
 
@@ -457,7 +457,10 @@ function HabitRow({ summary, onOpen }: { summary: HabitSummary; onOpen: () => vo
       className="group grid w-full grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-2 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none sm:grid-cols-[40px_minmax(0,1fr)_124px_58px] sm:gap-4 sm:px-3"
     >
       <span
-        className="grid size-9 place-items-center rounded-md text-white sm:size-10"
+        className={cn(
+          "grid size-9 place-items-center rounded-md sm:size-10",
+          accent.key === "coral" ? "text-ink" : "text-white",
+        )}
         style={{ backgroundColor: accent.hex }}
       >
         <Icon className="size-[18px]" strokeWidth={2.2} />
@@ -535,12 +538,12 @@ function WeekdayCard({ weekdays }: { weekdays: WeekdaySummary[] }) {
     null,
   );
   return (
-    <section className="card-surface flex h-full flex-col rounded-lg p-5 sm:p-6">
-      <h2 className="font-display text-[23px] leading-none tracking-[-0.02em] text-foreground sm:text-[25px]">
+    <section className="card-surface flex h-full flex-col rounded-lg p-4">
+      <h2 className="font-display text-[18px] leading-tight tracking-[-0.01em] text-foreground">
         Best days
       </h2>
 
-      <div className="mt-6 flex-1 space-y-4">
+      <div className="mt-4 flex-1 space-y-4">
         {weekdays.map((day) => {
           const isBest = best?.index === day.index;
           return (
@@ -563,7 +566,7 @@ function WeekdayCard({ weekdays }: { weekdays: WeekdaySummary[] }) {
                     className="block h-full rounded-[2px] transition-[width] duration-500"
                     style={{
                       width: `${day.rate * 100}%`,
-                      backgroundColor: isBest ? "#FF7A45" : "#000000",
+                      backgroundColor: isBest ? "#F1D302" : "#000000",
                     }}
                   />
                 )}
@@ -574,7 +577,7 @@ function WeekdayCard({ weekdays }: { weekdays: WeekdaySummary[] }) {
                   day.rate === null
                     ? "text-muted-foreground/50"
                     : isBest
-                      ? "text-[#b44f23]"
+                      ? "text-[#7a2746]"
                       : "text-foreground/70",
                 )}
               >

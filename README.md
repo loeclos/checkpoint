@@ -4,15 +4,16 @@
 
 **A tactile, local-first habit tracker built with Rust, Tauri, Tailwind CSS and shadcn/ui — with a Nix flake as its front door.**
 
-Checkpoint turns your habits into a mosaic. Every day is a tile: **green** for done, **red** for not done, **yellow** for a cheat day. Add habits from the `+` button in the sidebar, right-click any day to mark it, and open Statistics to see how everything is stacking up.
+Checkpoint turns your habits into a mosaic. Every day is a tile: **teal** for done, **berry** for not done, **yellow** for a cheat day. Add habits from the `+` button in the sidebar, right-click any day to mark it, and open Statistics to see how everything is stacking up.
 
 ![Checkpoint habit calendar](docs/screenshots/habit-calendar.png)
 
 ## Highlights
 
-- **Habits live in the sidebar.** The **New habit** button sits at the top; every habit you add appears below it with its own icon, colour and current run. Right-click a habit to edit or delete it.
+- **Habits live in the sidebar.** The **New habit** button sits at the top; every habit you add appears below it with its own icon, colour and current run. Right-click a habit to edit or delete it. Press **N** anywhere outside a form to create a new habit.
+- **Fits small windows and half-screen snaps.** The desktop window can shrink down to 360 × 480. On narrow screens the sidebar becomes a slide-in sheet, the top bar turns white with a menu button and a yellow add button, and all pages scroll without horizontal cut-off.
 - **A calendar for every habit.** Click a habit to open its month view. Flat tiles sit close together and use colour, an icon and a word, so status is never carried by colour alone.
-- **Right-click to mark a day.** The context menu sets **Done** (green tick), **Not done** (red cross), **Cheat day** (yellow cookie) or clears the day. Left-click selects a day for touch and keyboard users, with the same actions in the bar under the calendar.
+- **Right-click to mark a day.** The context menu sets **Done** (teal tick), **Not done** (berry cross), **Cheat day** (yellow cookie) or clears the day. Left-click selects a day for touch and keyboard users, with the same actions in the bar under the calendar.
 - **Today at a glance.** The day bar under each calendar starts on today, so marking today takes one click. The sidebar footer shows how many habits are done today, plus a small strip of today's tiles.
 - **A real statistics dashboard.** Consistency, perfect days, best current run, cheat days, a stacked daily/weekly rhythm chart, a status-mix donut, per-habit breakdown with 10-day strips, and weekday patterns. Switch between **30 days**, **90 days** and **All time**.
 - **Local-first and quiet.** Habits and day entries are stored in SQLite on your machine. No accounts, no telemetry, no network requests. Fonts are bundled offline.
@@ -117,8 +118,8 @@ npm run build
 
 | Tile | Status | Counts as a win? | Keeps a run alive? | In consistency? |
 | --- | --- | --- | --- | --- |
-| Green tick | Done | Yes | Yes | Yes (numerator) |
-| Red cross | Not done | No | No | Yes (denominator) |
+| Teal tick | Done | Yes | Yes | Yes (numerator) |
+| Berry cross | Not done | No | No | Yes (denominator) |
 | Yellow cookie | Cheat day | No | Yes | No |
 | Empty | Not marked yet | No | No | No |
 
@@ -144,7 +145,7 @@ checkpoint/
 ├── flake.nix / flake.lock        Nix package, app, dev shell and formatter
 ├── packaging/                    Desktop entry installed by the Nix package
 ├── src/                          React + TypeScript frontend
-│   ├── assets/fonts/             Zodiak-Bold.woff2 + PlusJakartaSans-Variable.woff2
+│   ├── assets/fonts/             GeneralSans-Medium.woff2 + Switzer-Regular.woff2
 │   ├── components/
 │   │   ├── ui/                   shadcn/ui primitives (Radix + Tailwind v4)
 │   │   ├── Sidebar.tsx           + button, habits, Statistics, today strip, tracker menu
@@ -173,12 +174,12 @@ checkpoint/
 - **React 19 + TypeScript** — small component tree and pure calculation modules
 - **Vite 8** — dev server and production build
 - **Tailwind CSS v4 + shadcn/ui** — Radix primitives, `class-variance-authority`, `tailwind-merge`, `lucide-react`, `sonner`
-- **Typography** — Zodiak Bold for headings and Plus Jakarta Sans for body and UI text, self-hosted from `src/assets/fonts/` (extracted from the complete font archives in the project root)
+- **Typography** — General Sans Medium for headings and UI numbers, Switzer Regular for body text, self-hosted from `src/assets/fonts/` (extracted from the complete font archives in the project root)
 - **Tests** — Vitest for the statistics/date logic, Rust unit tests against in-memory SQLite
 
 ## Design notes
 
-The product idea is a mosaic: a year of small wins, laid tile by tile. The canvas is plain white, the sidebar is a single solid spruce column, and the day grid sits close together as flat colour tiles with no bevels or pill shapes. Headings are set in Zodiak Bold; everything else is Plus Jakarta Sans. Accent colours belong to habit icons; **green, red and yellow are reserved for day statuses** so they stay instantly readable. Text is black, today's tile gets a black outline, the selected tile gets a persimmon one, and every action that changes state gives immediate feedback. The Today panel in the sidebar sits over the habit list with a frosted, blurred backdrop.
+The product idea is a mosaic: a year of small wins, laid tile by tile. The canvas is plain white, the sidebar is a single solid black column, and the day grid sits close together as flat colour tiles with no bevels or pill shapes. The palette is shared with Acre: berry `#A13D63`, yellow `#F1D302`, teal `#62BBC1`, black and white, with small radii and no gradients. Headings and UI numbers use General Sans Medium; body copy uses Switzer Regular. Accent colours belong to habit icons; **teal, berry and yellow are reserved for day statuses** so they stay instantly readable. Text is black, today's tile gets a black outline, the selected tile gets a yellow one, and every action that changes state gives immediate feedback. The Today panel in the sidebar sits over the habit list with a frosted, blurred backdrop.
 
 ## License
 

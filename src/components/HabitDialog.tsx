@@ -78,7 +78,7 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
       }}
     >
       <DialogContent className="sm:max-w-[520px]">
-        <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
+        <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
           <DialogHeader>
             <DialogTitle>{habit ? "Edit habit" : "New habit"}</DialogTitle>
             <DialogDescription className="sr-only">
@@ -86,9 +86,12 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex items-center gap-3 rounded-md border border-border bg-white px-4 py-3">
+          <div className="flex items-center gap-3 rounded-md border border-border bg-mist px-4 py-3">
             <span
-              className="grid size-11 shrink-0 place-items-center rounded-md text-white"
+              className={cn(
+                "grid size-10 shrink-0 place-items-center rounded-md",
+                previewAccent.key === "coral" ? "text-ink" : "text-white",
+              )}
               style={{ backgroundColor: previewAccent.hex }}
             >
               <PreviewIcon className="size-5" strokeWidth={2.2} />
@@ -123,7 +126,7 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
           </div>
 
           <fieldset className="grid gap-2.5">
-            <legend className="mb-1 text-sm font-semibold text-foreground">Icon</legend>
+            <legend className="font-display mb-1 text-[12px] text-ink">Icon</legend>
             <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
               {HABIT_ICONS.map(({ key, label, Icon }) => (
                 <button
@@ -147,7 +150,7 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
           </fieldset>
 
           <fieldset className="grid gap-2.5">
-            <legend className="mb-1 text-sm font-semibold text-foreground">Colour</legend>
+            <legend className="font-display mb-1 text-[12px] text-ink">Colour</legend>
             <div className="flex flex-wrap gap-2.5">
               {HABIT_ACCENTS.map((option) => (
                 <button
@@ -158,7 +161,7 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
                   aria-pressed={accent === option.key}
                   onClick={() => setAccent(option.key)}
                   className={cn(
-                    "grid size-9 place-items-center rounded-full border-2 transition-transform focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
+                    "grid size-9 place-items-center rounded-md border-2 transition-transform focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
                     accent === option.key
                       ? "scale-110 border-foreground"
                       : "border-transparent hover:scale-105",
@@ -166,7 +169,10 @@ export function HabitDialog({ open, onOpenChange, habit, onSave }: HabitDialogPr
                   style={{ backgroundColor: option.hex }}
                 >
                   {accent === option.key && (
-                    <Check className="size-4 text-white" strokeWidth={3} />
+                    <Check
+                      className={cn("size-4", option.key === "coral" ? "text-ink" : "text-white")}
+                      strokeWidth={2.6}
+                    />
                   )}
                 </button>
               ))}

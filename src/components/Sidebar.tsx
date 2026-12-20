@@ -66,49 +66,51 @@ export function Sidebar({
 
   return (
     <div className="sidebar-surface relative flex h-full min-h-0 w-full flex-col text-white">
-      <div className={cn("px-3 pt-4", mobile && "pr-14")}>
+      <div className={cn("px-4 pt-4", mobile && "pr-14")}>
         <button
           type="button"
           onClick={onNewHabit}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-persimmon px-3 text-[13.5px] font-semibold text-black transition-[background-color,transform] hover:bg-[#ff8a5a] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-spruce focus-visible:outline-none active:scale-[0.99]"
+          className="font-display flex h-10 w-full items-center justify-between gap-2 rounded-md bg-sun px-3.5 text-[14px] text-ink transition-[background-color,transform] hover:bg-[#d9be02] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none active:scale-[0.99]"
         >
-          <Plus className="size-4" strokeWidth={2.8} />
-          New habit
+          <span className="flex items-center gap-2">
+            <Plus className="size-4" strokeWidth={2.4} />
+            New habit
+          </span>
+          <kbd className="rounded-sm bg-ink/10 px-1.5 py-0.5 font-mono text-[10px] text-ink/60">N</kbd>
         </button>
       </div>
 
-      <nav className="px-3 pt-3" aria-label="Pages">
+      <nav className="px-4 pt-4" aria-label="Pages">
         <button
           type="button"
           onClick={onOpenStats}
           aria-current={isStats ? "page" : undefined}
           className={cn(
-            "group flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-[14px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
+            "font-display group relative flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-[14px] transition-colors focus-visible:ring-2 focus-visible:ring-sun/50 focus-visible:outline-none",
             isStats
-              ? "bg-white text-foreground"
-              : "text-white/70 hover:bg-white/10 hover:text-white",
+              ? "bg-white/10 text-white"
+              : "text-white/65 hover:bg-white/[0.06] hover:text-white",
           )}
         >
+          {isStats && <span className="absolute top-1/2 left-0 h-4 w-[3px] -translate-y-1/2 bg-sun" />}
           <ChartNoAxesColumn
-            className={cn("size-[18px]", isStats ? "text-foreground" : "text-white/60")}
-            strokeWidth={2.3}
+            className={cn("size-[17px]", isStats ? "text-sun" : "text-white/40 group-hover:text-white/75")}
+            strokeWidth={2}
           />
           Statistics
         </button>
       </nav>
 
-      <div className="mt-5 flex items-center justify-between px-5 pb-2">
-        <span className="text-[12px] font-semibold tracking-[0.02em] text-white/45">
-          Habits
-        </span>
+      <div className="mt-4 flex items-center justify-between px-6 pb-2">
+        <span className="font-display text-[11px] text-white/40">Habits</span>
         {habits.length > 0 && (
-          <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white/60 tabular-nums">
+          <span className="rounded-sm bg-white/10 px-1.5 py-0.5 font-mono text-[10px] leading-4 text-white/60 tabular-nums">
             {habits.length}
           </span>
         )}
       </div>
 
-      <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-28">
+      <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-28">
         {habits.length === 0 ? (
           <p className="px-3 py-2 text-[13px] text-white/50">No habits yet.</p>
         ) : (
@@ -128,27 +130,28 @@ export function Sidebar({
                         onClick={() => onSelectHabit(habit.id)}
                         aria-current={selected ? "page" : undefined}
                         className={cn(
-                          "group flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
+                          "group relative flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-sun/50 focus-visible:outline-none",
                           selected
-                            ? "bg-white text-foreground"
-                            : "text-white/85 hover:bg-white/10",
+                            ? "bg-white/10 text-white"
+                            : "text-white/65 hover:bg-white/[0.06] hover:text-white",
                         )}
                       >
+                        {selected && <span className="absolute top-1/2 left-0 h-4 w-[3px] -translate-y-1/2 bg-sun" />}
                         <span
-                          className="grid size-9 shrink-0 place-items-center rounded-md text-white"
+                          className={cn(
+                            "grid size-8 shrink-0 place-items-center rounded-md",
+                            accent.key === "coral" ? "text-ink" : "text-white",
+                          )}
                           style={{ backgroundColor: accent.hex }}
                         >
-                          <Icon className="size-[18px]" strokeWidth={2.2} />
+                          <Icon className="size-[17px]" strokeWidth={2} />
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">
+                        <span className="font-display min-w-0 flex-1 truncate text-[13.5px]">
                           {habit.name}
                         </span>
                         {run > 0 && (
                           <span
-                            className={cn(
-                              "flex shrink-0 items-center gap-0.5 text-[12.5px] font-bold tabular-nums",
-                              selected ? "text-[#925500]" : "text-[#f3c13e]",
-                            )}
+                            className="flex shrink-0 items-center gap-0.5 font-mono text-[12px] tabular-nums text-sun"
                             aria-label={`${run} day run`}
                           >
                             <Flame className="size-3.5" fill="currentColor" strokeWidth={0} />
@@ -181,10 +184,10 @@ export function Sidebar({
       </div>
 
       {/* Today sits over the habit list with a frosted, blurred backdrop. */}
-      <div className="absolute inset-x-3 bottom-3 rounded-lg border border-white/15 bg-[#17362f]/75 p-3.5 backdrop-blur-2xl">
+      <div className="absolute inset-x-4 bottom-4 rounded-lg border border-white/15 bg-[#111111]/75 p-3.5 backdrop-blur-2xl">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[12px] font-semibold tracking-[0.02em] text-white/55">Today</p>
+            <p className="font-display text-[11px] text-white/55">Today</p>
             <p className="mt-1.5 font-display text-[20px] leading-none tracking-[-0.015em] text-white">
               {habits.length === 0
                 ? "Nothing to lay yet"

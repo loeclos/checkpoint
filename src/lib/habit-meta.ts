@@ -30,12 +30,12 @@ export interface HabitAccent {
 
 /** Accent colours belong to habits (identity). Status colours are reserved for days. */
 export const HABIT_ACCENTS: HabitAccent[] = [
-  { key: "tide", label: "Tide", hex: "#217C8E", soft: "#DCEFF2" },
-  { key: "iris", label: "Iris", hex: "#5B5BD6", soft: "#E6E5FA" },
-  { key: "coral", label: "Coral", hex: "#E2643B", soft: "#FBE5DC" },
-  { key: "berry", label: "Berry", hex: "#BE4778", soft: "#F8E1EB" },
-  { key: "moss", label: "Moss", hex: "#5F7F3B", soft: "#E8EEDD" },
-  { key: "slate", label: "Slate", hex: "#50627A", soft: "#E2E8EE" },
+  { key: "tide", label: "Teal", hex: "#62BBC1", soft: "#E4F4F5" },
+  { key: "iris", label: "Berry", hex: "#A13D63", soft: "#F6E7EC" },
+  { key: "coral", label: "Sun", hex: "#F1D302", soft: "#FBF5CC" },
+  { key: "berry", label: "Plum", hex: "#7A2746", soft: "#F1E1E7" },
+  { key: "moss", label: "Deep teal", hex: "#2F848B", soft: "#E0F1F2" },
+  { key: "slate", label: "Ink", hex: "#000000", soft: "#ECECEC" },
 ];
 
 const DEFAULT_ACCENT = HABIT_ACCENTS[0];
@@ -87,17 +87,17 @@ export interface StatusMeta {
 export const STATUS_META: Record<Status, StatusMeta> = {
   done: {
     label: "Done",
-    hex: "#2F9C67",
+    hex: "#1F5F64",
     tileClass: "tile tile-done",
   },
   missed: {
     label: "Not done",
-    hex: "#E45B50",
+    hex: "#7A2746",
     tileClass: "tile tile-missed",
   },
   cheat: {
     label: "Cheat day",
-    hex: "#F3C13E",
+    hex: "#5C5000",
     tileClass: "tile tile-cheat",
   },
 };

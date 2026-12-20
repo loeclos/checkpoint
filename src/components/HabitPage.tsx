@@ -61,10 +61,10 @@ export function HabitPage({
       : `${monthSummary.counts.done} done · ${monthSummary.counts.missed} not done`;
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-5 pt-5 pb-6 sm:px-8 sm:pt-6">
+    <div className="mx-auto w-full max-w-[1200px] px-4 pt-4 pb-10 sm:px-5 lg:px-6">
       <header className="relative flex items-start justify-between gap-4">
         <div className="min-w-0 pr-12 sm:pr-0">
-          <h1 className="font-display text-[36px] leading-[1.02] tracking-[-0.02em] break-words text-foreground sm:text-[44px]">
+          <h1 className="font-display text-[24px] leading-tight tracking-[-0.02em] break-words text-foreground sm:text-[27px]">
             {habit.name}
           </h1>
           <p className="mt-2 text-[13px] text-muted-foreground">
@@ -99,7 +99,7 @@ export function HabitPage({
       </header>
 
       <section
-        className="ledger-strip mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border-none bg-border xl:grid-cols-4"
+        className="ledger-strip mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border-none bg-border xl:grid-cols-4"
         aria-label="Habit at a glance"
       >
         <MetricCell
@@ -107,28 +107,28 @@ export function HabitPage({
           value={current}
           unit={current === 1 ? "day" : "days"}
           icon={<Flame className="size-4" fill="currentColor" strokeWidth={0} />}
-          iconClass="text-[#d35a28]"
+          iconClass="text-[#a13d63]"
         />
         <MetricCell
           label="Best run"
           value={best}
           unit={best === 1 ? "day" : "days"}
           icon={<Trophy className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#8a6300]"
+          iconClass="text-[#5c5000]"
         />
         <MetricCell
           label="This month"
           value={rateLabel}
           note={monthNote}
           icon={<CalendarDays className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#3f5f8a]"
+          iconClass="text-[#1f5f64]"
         />
         <MetricCell
           label="Cheat days"
           value={monthSummary.counts.cheat}
           unit={monthSummary.counts.cheat === 1 ? "day" : "days"}
           icon={<Cookie className="size-4" strokeWidth={2.2} />}
-          iconClass="text-[#8a6300]"
+          iconClass="text-[#5c5000]"
         />
       </section>
 

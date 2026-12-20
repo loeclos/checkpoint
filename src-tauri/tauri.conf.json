@@ -14,10 +14,10 @@
       {
         "label": "main",
         "title": "Checkpoint",
-        "width": 1440,
-        "height": 920,
-        "minWidth": 1000,
-        "minHeight": 700,
+        "width": 1280,
+        "height": 840,
+        "minWidth": 360,
+        "minHeight": 480,
         "resizable": true,
         "fullscreen": false,
         "center": true

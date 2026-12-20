@@ -132,7 +132,7 @@ export function HabitCalendar({
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-7 gap-1.5" aria-hidden="true">
+      <div className="mt-4 grid grid-cols-7 gap-1.5" aria-hidden="true">
         {WEEKDAY_SHORT.map((day, index) => (
           <div
             key={day}
@@ -285,7 +285,8 @@ function DayTile({
         className={cn(
           "text-[11.5px] leading-none font-semibold tabular-nums sm:text-[12px]",
           status === "cheat" && "text-cheat-foreground/70",
-          (status === "done" || status === "missed") && "text-white/80",
+          status === "done" && "text-black/65",
+          status === "missed" && "text-white/80",
           !status && (isFuture ? "text-[#b8b8b8]" : "text-foreground/55"),
           isToday && !status && "text-foreground",
         )}
@@ -299,21 +300,21 @@ function DayTile({
             status={status}
             className={cn(
               "size-[18px] shrink-0",
-              status === "cheat" ? "text-cheat-foreground" : "text-white",
+              status === "missed" ? "text-white" : status === "done" ? "text-black" : "text-cheat-foreground",
             )}
           />
           <span
             className={cn(
               "hidden text-[12px] leading-none font-semibold xl:inline",
-              status === "cheat" ? "text-cheat-foreground" : "text-white",
+              status === "missed" ? "text-white" : status === "done" ? "text-black" : "text-cheat-foreground",
             )}
           >
             {STATUS_META[status].label}
           </span>
         </span>
       ) : isToday ? (
-        <span className="inline-flex h-[18px] items-center gap-1.5 text-[11.5px] leading-none font-bold text-persimmon">
-          <span className="size-1.5 rounded-full bg-persimmon" />
+        <span className="inline-flex h-[18px] items-center gap-1.5 text-[11.5px] leading-none font-bold text-berry">
+          <span className="size-1.5 rounded-md bg-berry" />
           Today
         </span>
       ) : (
@@ -380,7 +381,7 @@ function DayTile({
             </span>
             <span className="flex-1">{STATUS_META[option].label}</span>
             {status === option && (
-              <span className="size-1.5 rounded-full bg-spruce" aria-hidden="true" />
+              <span className="size-1.5 rounded-md bg-spruce" aria-hidden="true" />
             )}
           </ContextMenuItem>
         ))}
