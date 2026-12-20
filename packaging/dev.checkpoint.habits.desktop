@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Checkpoint
+GenericName=Habit Tracker
+Comment=Lay a tile for every day
+Exec=checkpoint
+Icon=checkpoint
+Terminal=false
+Categories=Utility;Office;
+Keywords=habit;tracker;streak;routine;calendar;
+StartupNotify=true
